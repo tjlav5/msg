@@ -1,0 +1,480 @@
+/* Terminal.app-friendly, minimal styling using Textual semantic theme variables */
+
+Screen {
+    background: $surface;
+    color: $text;
+}
+
+/* ── Top status bar ──────────────────────────────────────────────────────── */
+
+#topbar {
+    dock: top;
+    height: 1;
+    background: $panel;
+    color: $text;
+    padding: 0 2;
+    layout: horizontal;
+}
+
+#topbar-brand {
+    width: auto;
+    text-style: bold;
+    color: $text;
+    padding-right: 2;
+}
+
+#topbar-status {
+    width: auto;
+    color: $text-muted;
+}
+
+#topbar-status.live {
+    color: $success;
+}
+
+#topbar-status.demo {
+    color: $warning;
+}
+
+#topbar-status.offline {
+    color: $error;
+}
+
+#topbar-spacer {
+    width: 1fr;
+}
+
+#topbar-hints {
+    width: auto;
+    color: $text-muted;
+}
+
+/* ── Main split workspace ────────────────────────────────────────────────── */
+
+#workspace {
+    height: 1fr;
+    width: 1fr;
+    layout: horizontal;
+}
+
+/* ── Left sidebar ────────────────────────────────────────────────────────── */
+
+#sidebar {
+    width: 34;
+    min-width: 24;
+    max-width: 44;
+    height: 1fr;
+    background: $panel;
+    border-right: solid $surface-lighten-1;
+    layout: vertical;
+}
+
+#sidebar.hidden {
+    display: none;
+}
+
+#sidebar-toolbar {
+    height: auto;
+    padding: 1 1 0 1;
+    layout: horizontal;
+}
+
+#chat-filter {
+    width: 1fr;
+    height: 3;
+    border: round $surface-lighten-2;
+    background: $surface;
+    padding: 0 1;
+}
+
+#chat-filter:focus {
+    border: round $primary;
+}
+
+#sidebar-meta {
+    height: 1;
+    padding: 0 2;
+    margin-bottom: 1;
+    color: $text-muted;
+    layout: horizontal;
+}
+
+#sidebar-count {
+    width: 1fr;
+    color: $text-muted;
+}
+
+#unread-badge {
+    width: auto;
+    color: $primary;
+    text-style: bold;
+}
+
+#chat-list {
+    height: 1fr;
+    background: transparent;
+    padding: 0 1;
+    scrollbar-size-vertical: 1;
+}
+
+#chat-list > ListItem {
+    background: transparent;
+    padding: 0 1;
+    margin-bottom: 1;
+    height: 3;
+    border: none;
+}
+
+#chat-list > ListItem.--highlight {
+    background: $surface-lighten-1;
+}
+
+#chat-list:focus > ListItem.--highlight {
+    background: $primary 25%;
+}
+
+.chat-row {
+    width: 1fr;
+    height: 2;
+    padding-top: 0;
+    layout: vertical;
+}
+
+.chat-row-top {
+    width: 1fr;
+    height: 1;
+    layout: horizontal;
+}
+
+.chat-dot {
+    width: 2;
+    color: $primary;
+    text-style: bold;
+}
+
+.chat-title {
+    width: 1fr;
+    color: $text;
+    text-overflow: ellipsis;
+}
+
+.chat-title.unread {
+    text-style: bold;
+}
+
+.chat-time {
+    width: auto;
+    color: $text-muted;
+    padding-left: 1;
+}
+
+.chat-preview {
+    width: 1fr;
+    height: 1;
+    color: $text-muted;
+    padding-left: 2;
+    text-overflow: ellipsis;
+}
+
+/* ── Right conversation pane ─────────────────────────────────────────────── */
+
+#chat-pane {
+    width: 1fr;
+    height: 1fr;
+    layout: vertical;
+    background: $surface;
+}
+
+#thread-header {
+    height: 3;
+    padding: 0 2;
+    background: $surface;
+    border-bottom: solid $panel-lighten-1;
+    layout: horizontal;
+    content-align: left middle;
+}
+
+#thread-header-info {
+    width: 1fr;
+    height: 2;
+    margin-top: 0;
+    layout: vertical;
+}
+
+#thread-title {
+    width: 1fr;
+    height: 1;
+    text-style: bold;
+    color: $text;
+}
+
+#thread-subtitle {
+    width: 1fr;
+    height: 1;
+    color: $text-muted;
+}
+
+#thread-actions-hint {
+    width: auto;
+    height: 2;
+    content-align: right middle;
+    color: $text-muted;
+}
+
+/* ── Message timeline ────────────────────────────────────────────────────── */
+
+#message-scroll {
+    height: 1fr;
+    width: 1fr;
+    padding: 1 2;
+    scrollbar-size-vertical: 1;
+}
+
+.empty-state {
+    width: 1fr;
+    height: 1fr;
+    content-align: center middle;
+    color: $text-muted;
+}
+
+.day-divider {
+    width: 1fr;
+    height: 1;
+    margin: 1 0;
+    content-align: center middle;
+    color: $text-muted;
+}
+
+.msg-row {
+    width: 1fr;
+    height: auto;
+    margin-bottom: 1;
+    layout: vertical;
+}
+
+.msg-row.incoming {
+    align-horizontal: left;
+}
+
+.msg-row.outgoing {
+    align-horizontal: right;
+}
+
+.msg-sender {
+    width: auto;
+    color: $accent;
+    text-style: bold;
+    padding: 0 1;
+}
+
+.msg-bubble {
+    width: auto;
+    max-width: 72%;
+    height: auto;
+    padding: 0 1;
+    border: round $panel-lighten-2;
+    background: $panel;
+    color: $text;
+}
+
+.msg-row.outgoing .msg-bubble {
+    border: round $primary;
+    background: $primary 18%;
+}
+
+.msg-row.unsent .msg-bubble {
+    border: dashed $surface-lighten-2;
+    background: transparent;
+    color: $text-muted;
+}
+
+.msg-text {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.msg-text.unsent {
+    text-style: italic;
+    color: $text-muted;
+}
+
+.msg-attachments {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin-top: 0;
+}
+
+.attachment-chip {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    color: $primary;
+    text-style: underline;
+    margin-top: 0;
+}
+
+.attachment-chip:hover {
+    color: $accent;
+}
+
+.msg-meta {
+    width: auto;
+    height: 1;
+    color: $text-muted;
+    padding: 0 1;
+}
+
+.msg-reactions {
+    width: auto;
+    height: 1;
+    color: $text;
+    padding: 0 1;
+}
+
+/* ── Permission / error card ─────────────────────────────────────────────── */
+
+#permission-card {
+    width: 1fr;
+    max-width: 70;
+    height: auto;
+    margin: 0;
+    padding: 1 2;
+    border: round $warning;
+    background: $panel;
+}
+
+#permission-title {
+    text-style: bold;
+    color: $warning;
+    margin-bottom: 1;
+}
+
+#permission-body {
+    color: $text;
+    margin-bottom: 1;
+}
+
+#permission-buttons {
+    height: auto;
+    layout: horizontal;
+}
+
+#permission-buttons Button {
+    margin-right: 1;
+}
+
+/* ── Composer bar ────────────────────────────────────────────────────────── */
+
+#composer-wrap {
+    height: auto;
+    background: $surface;
+    border-top: solid $panel-lighten-1;
+    padding: 0 2 1 2;
+    layout: vertical;
+}
+
+#staged-attachment-bar {
+    height: 1;
+    color: $accent;
+    padding: 0 1;
+    display: none;
+}
+
+#staged-attachment-bar.visible {
+    display: block;
+}
+
+#composer-row {
+    height: 3;
+    layout: horizontal;
+    margin-top: 1;
+}
+
+#composer-input {
+    width: 1fr;
+    height: 3;
+    border: round $panel-lighten-2;
+    background: $panel;
+    padding: 0 1;
+}
+
+#composer-input:focus {
+    border: round $primary;
+}
+
+#send-btn {
+    width: 10;
+    min-width: 8;
+    height: 3;
+    margin-left: 1;
+}
+
+/* ── Modals ──────────────────────────────────────────────────────────────── */
+
+ModalScreen {
+    align: center middle;
+    background: $background 60%;
+}
+
+.modal-card {
+    width: 68;
+    max-width: 90%;
+    max-height: 82%;
+    padding: 1 2;
+    border: round $primary;
+    background: $panel;
+    layout: vertical;
+}
+
+.modal-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+.modal-hint {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+.modal-input {
+    width: 1fr;
+    height: 3;
+    border: round $surface-lighten-2;
+    background: $surface;
+    margin-bottom: 1;
+}
+
+.modal-input:focus {
+    border: round $primary;
+}
+
+.modal-list {
+    height: 1fr;
+    min-height: 8;
+    max-height: 18;
+    background: $surface;
+    border: round $surface-lighten-1;
+    margin-bottom: 1;
+}
+
+.modal-list > ListItem {
+    padding: 0 1;
+}
+
+.modal-buttons {
+    height: auto;
+    align-horizontal: right;
+    layout: horizontal;
+}
+
+.modal-buttons Button {
+    margin-left: 1;
+}
+
+.help-body {
+    height: auto;
+    margin-bottom: 1;
+}

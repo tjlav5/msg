@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Test & macOS caches
+.pytest_cache/
+.DS_Store
+
+# Local lockfile (may contain internal registry URLs)
+uv.lock
